@@ -1,0 +1,14 @@
+{
+  "name": "bala-perdida-caos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bala Perdida: Caos — Co-op Top-Down Dungeon Horde Survival (1-4 Players)",
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm --prefix client install && npm --prefix client run build",
+    "vercel-build": "npm --prefix client install && npm --prefix client run build",
+    "build:all": "npm --prefix server run build && npm --prefix client run build"
+  }
+}

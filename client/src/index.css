@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    background-color: #020617;
+    color: #f8fafc;
+    user-select: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-tactical {
+    font-family: "Chakra Petch", sans-serif;
+  }
+}
+
+.tactical-grid-bg {
+  background-color: #020617;
+  background-image:
+    radial-gradient(circle at 50% 42%, rgba(245, 158, 11, 0.08), transparent 62%),
+    linear-gradient(to right, rgba(30, 41, 59, 0.45) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 41, 59, 0.45) 1px, transparent 1px);
+  background-size: 100% 100%, 36px 36px, 36px 36px;
+}
+
+.visor-grid-bg {
+  background-color: #04091a;
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(245, 158, 11, 0.12), transparent 72%),
+    linear-gradient(to right, rgba(51, 65, 85, 0.35) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(51, 65, 85, 0.35) 1px, transparent 1px);
+  background-size: 100% 100%, 20px 20px, 20px 20px;
+}
+
+/* Custom thin scrollbar for Armory panel */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.7);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(71, 85, 105, 0.8);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 158, 11, 0.75);
+}
