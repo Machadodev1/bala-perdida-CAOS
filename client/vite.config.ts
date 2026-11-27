@@ -15,7 +15,14 @@ export default defineConfig({
       output: {
         manualChunks: {
           pixi: ["pixi.js"],
-          vendor: ["react", "react-dom", "colyseus.js", "howler", "matter-js"],
+          vendor: [
+            "react",
+            "react-dom",
+            "colyseus.js",
+            "howler",
+            "matter-js",
+            "peerjs",
+          ],
         },
       },
     },
