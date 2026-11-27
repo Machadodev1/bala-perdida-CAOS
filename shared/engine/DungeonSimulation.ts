@@ -411,6 +411,14 @@ export class DungeonSimulation {
     this.intermissionTimerMs = 0;
     this.healingStation = null;
 
+    // Despawn ground weapons (and leftover loot) that have been on the floor for a full round
+    for (const [lid, drop] of this.lootDrops.entries()) {
+      const dropWave = drop.spawnedWave ?? 0;
+      if (this.wave > dropWave) {
+        this.lootDrops.delete(lid);
+      }
+    }
+
     const plan = WaveDirector.buildWavePlan(
       this.wave,
       this.players.size,
@@ -3079,12 +3087,15 @@ export class DungeonSimulation {
   }
 
   private spawnLootDrop(drop: LootDropState): void {
+    if (drop.spawnedWave === undefined) {
+      // Drops during intermission survive through the upcoming wave; combat drops despawn when the next wave begins
+      drop.spawnedWave =
+        this.status === "wave_intermission" ? this.wave + 1 : this.wave;
+    }
     if (this.lootDrops.size > 110) {
-      for (const [id, d] of this.lootDrops.entries()) {
-        if (d.kind !== "weapon") {
-          this.lootDrops.delete(id);
-          break;
-        }
+      const oldestKey = this.lootDrops.keys().next().value;
+      if (oldestKey !== undefined) {
+        this.lootDrops.delete(oldestKey);
       }
     }
     this.lootDrops.set(drop.id, drop);

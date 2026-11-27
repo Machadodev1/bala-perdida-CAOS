@@ -192,6 +192,7 @@ export interface LootDropState {
   x: number;
   y: number;
   value: number;
+  spawnedWave?: number;
 }
 
 export interface TurretState {
